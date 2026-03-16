@@ -1,0 +1,40 @@
+════════════════════════════════════════════════════
+   🎛️ GROOVOLVER - Jak nahrát opravy ručně
+════════════════════════════════════════════════════
+
+KROK 1: Otevřete Terminál
+
+KROK 2: Zkopírujte tento příkaz:
+────────────────────────────────────────────────────
+cd /Users/ondrejsaga/groovolver && sftp -P 222 groovolver.cz@ftp.groovolver.cz
+────────────────────────────────────────────────────
+
+KROK 3: Zadejte heslo
+
+KROK 4: Napište "ls" a stiskněte Enter
+   → Uvidíte seznam adresářů
+
+KROK 5: Hledejte adresář s webem:
+   Běžné názvy: www, domains, public_html, httpdocs
+
+KROK 6: Vstupte do adresáře (příklad):
+   cd www
+   NEBO
+   cd domains
+   NEBO
+   cd domains/groovolver.cz
+
+KROK 7: Ověřte, že jste ve správném adresáři:
+   ls
+   → Měli byste vidět: index.html, style.css, images
+
+KROK 8: Nahrajte opravené soubory:
+   put index.html
+   put style.css
+
+KROK 9: Ukončete:
+   quit
+
+KROK 10: Otevřete https://groovolver.cz a stiskněte Cmd+Shift+R
+
+════════════════════════════════════════════════════

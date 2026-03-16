@@ -1,0 +1,23 @@
+════════════════════════════════════════════════════
+   JEDNODUCHÝ ZPŮSOB JAK NAHRÁT OPRAVY
+════════════════════════════════════════════════════
+
+KROK 1: Otevřete Terminál
+
+KROK 2: Zkopírujte a vložte tento příkaz:
+
+cd /Users/ondrejsaga/groovolver && scp -P 222 index.html style.css groovolver.cz@ftp.groovolver.cz:~/www/
+
+KROK 3: Zadejte heslo
+
+KROK 4: Hotovo! Obnovte stránku (Cmd+Shift+R)
+
+════════════════════════════════════════════════════
+
+POKUD TO NEFUNGUJE (chyba "No such file"):
+Zkuste místo ~/www/ použít:
+  ~/domains/groovolver.cz/
+nebo
+  ~/public_html/
+
+════════════════════════════════════════════════════

@@ -1,0 +1,64 @@
+# Systémové soubory
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Data soubory - návštěvy a statistiky
+counter.txt
+visitor_ips.json
+visitor_log.json
+visitor_details.json
+ticket_clicks_log.json
+ticket_clicks_details.json
+zun_clicks_log.json
+zun_clicks_details.json
+engagement_log.json
+
+# Komentáře a aktuality (mohou obsahovat citlivé info)
+stats_comments.json
+stats_announcements.json
+
+# Backup soubory
+*.backup
+*.backup-*
+*.bak
+*.tar.gz
+backups/
+
+# Upload skripty s hesly (pokud obsahují)
+*.command
+
+# Dočasné soubory
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Audio/Video soubory jsou velké - nebudeme je verzovat
+audio/*.mp3
+audio/*.wav
+reklama/*.mp3
+reklama/*.wav
+images/*.mp4
+images/*.webm
+images/*.mov
+
+# Ale ponecháme strukturu složek
+!audio/.gitkeep
+!reklama/.gitkeep

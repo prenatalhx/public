@@ -1,0 +1,5 @@
+ls -la
+cd www
+ls -la
+pwd
+quit

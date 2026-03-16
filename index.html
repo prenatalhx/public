@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GR◎◎VOLVER – Groove Culture Festival | 25. 4. 2026 | MeetFactory Praha">
+    <title>GR◎◎VOLVER – Groove Culture Festival</title>
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="GR◎◎VOLVER – Groove Culture Festival">
+    <meta property="og:description" content="11 hodin groove. Live kapely. Elektronický drive. Taneční vrchol. | 25. 4. 2026 | MeetFactory Praha">
+    <meta property="og:image" content="images/groovevolver-deska-retus.png">
+    <meta property="og:url" content="http://groovolver.cz">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="cs_CZ">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GR◎◎VOLVER – Groove Culture Festival">
+    <meta name="twitter:description" content="11 hodin groove. Live kapely. Elektronický drive. Taneční vrchol.">
+    <meta name="twitter:image" content="images/groovevolver-deska-retus.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jsmediatags for reading MP3 metadata (ID3 tags) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+</head>
+<body>
+
+    <!-- Hamburger Menu Button -->
+    <button id="hamburger-btn" class="hamburger-btn" aria-label="Menu">
+        <span class="hamburger-icon">☰</span>
+    </button>
+
+    <!-- Menu Backdrop (tmavé pozadí) -->
+    <div id="menu-overlay" class="menu-overlay"></div>
+
+    <!-- Slide-In Menu Panel -->
+    <nav id="menu-nav" class="menu-nav">
+        <button id="menu-close" class="menu-close" aria-label="Zavřít menu">✕</button>
+        <ul class="menu-list">
+            <li><a href="#hero" class="menu-link">Main</a></li>
+            <li><a href="#lineup" class="menu-link">Evolution</a></li>
+            <li><a href="#lineup" class="menu-link">Cast</a></li>
+            <li><a href="#program" class="menu-link">Line-up</a></li>
+            <li><a href="#about" class="menu-link">Idea</a></li>
+            <li><a href="#gallery" class="menu-link">Visuals</a></li>
+            <li><a href="#vstupenky" class="menu-link">Tickets</a></li>
+            <li><a href="#misto" class="menu-link">Place</a></li>
+            <li><a href="#faq" class="menu-link">F&Q</a></li>
+            <li><a href="#partneri" class="menu-link">Partners</a></li>
+            <li><a href="#press-release" class="menu-link">Press</a></li>
+            <li><a href="#kontakt" class="menu-link">Contacts</a></li>
+        </ul>
+
+        <!-- Audio Player v Menu -->
+        <div class="menu-audio-player">
+            <div class="menu-audio-label">Radio Groovolver</div>
+            <div class="menu-audio-controls">
+                <button id="menu-audio-play-btn" class="menu-audio-btn" title="Play/Stop" data-state="play">
+                    <span class="menu-play-icon">▶</span>
+                </button>
+                <button id="menu-audio-mute-btn" class="menu-audio-btn" title="Mute">
+                    <span class="menu-mute-icon">🔊</span>
+                </button>
+                <button id="menu-audio-next-btn" class="menu-audio-btn" title="Next">
+                    <span class="menu-next-icon">⏭</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Audio Controls - plovoucí, stále viditelné -->
+    <div class="audio-controls-minimal">
+        <button id="audio-mute-btn" class="audio-mute-minimal" title="Vypnout/zapnout zvuk">
+            <span class="mute-icon">🔊</span>
+        </button>
+        <div class="volume-minimal">
+            <label class="volume-label-minimal">VOLUME</label>
+            <input type="range" id="volume-slider" class="volume-slider-minimal" min="0" max="100" value="50" title="Hlasitost">
+        </div>
+        <button id="audio-next-btn" class="audio-next-btn" title="Další track">
+            <span class="next-icon">⏭</span>
+        </button>
+        <div id="audio-play-btn" class="audio-play-btn-wrapper" data-state="play">
+            <button class="audio-play-btn-big" title="Spustit Radio Groovolver">
+                <span class="play-icon-big">▶</span>
+            </button>
+            <span class="play-label">Radio<br>Groovolver</span>
+        </div>
+        <div id="now-playing" class="now-playing">
+            <span class="now-playing-text">...</span>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator - plovoucí, stále viditelný -->
+    <div class="scroll-indicator">
+        <p class="scroll-text">scroll</p>
+        <div class="scroll-arrow">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <!-- Video Background for Desktop -->
+        <video class="hero-video-bg" autoplay loop muted playsinline preload="auto" poster="images/rotujicivinyl1frame.jpg">
+            <source src="images/rotujicivinyl-compressed.webm" type="video/webm">
+            <source src="images/rotujicivinyl-compressed.mp4" type="video/mp4">
+        </video>
+        <div class="container">
+            <img src="images/bannerGV.jpg" alt="GROOVOLVER" class="logo-image">
+            <p class="subtitle">Groove Culture Festival</p>
+            <div class="hero-info">
+                <p class="date">Sobota 25. 4. 2026</p>
+                <p class="venue">MeetFactory Praha</p>
+                <p class="tagline">11 hodin groove - jedna noc evoluce</p>
+                <p class="revolution-text">Groove revoluce v Praze!</p>
+                <p class="punch-text"><span class="live-funk-text">Live funk kapely.</span> <span class="brass-text">Brass exploze.</span> Breakbeat drive. <span class="club-drive-text">Klubová euforie do rána.</span><br><strong style="font-size: 1.25em; color: #C9A227;">11 HODIN. JEDNA NOC. ŽÁDNÉ KOMPROMISY.</strong></p>
+            </div>
+            <div class="hero-buttons">
+                <a href="https://www.book-tickets.cz/?page=bookticket&event=168" target="_blank" class="cta-button primary-big">🎟 TAM CHCI !</a>
+                <div class="hero-buttons-small">
+                    <a href="https://www.facebook.com/events/25918789071111933" target="_blank" class="cta-button secondary">📅 FB Událost</a>
+                    <a href="https://www.facebook.com/profile.php?id=61580993426211" target="_blank" class="cta-button secondary">👍 FB Stránka</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-beam beam-3"></div>
+    </section>
+
+    <!-- Line-up Section -->
+    <section id="lineup">
+        <div class="container">
+            <h2 class="section-title">🔄 Evoluce večera</h2>
+
+            <div class="evolution-stages">
+                <div class="evolution-stage">
+                    <h3 class="stage-number">1️⃣ GROOVE START</h3>
+                    <div class="stage-artists">
+                        <a href="#wtf-detail" class="stage-artist">What the Funk</a>
+                    </div>
+                    <p class="stage-description">Mladá energie českého funku. Dechy, groove a parket od prvních minut.</p>
+                </div>
+
+                <div class="evolution-stage">
+                    <h3 class="stage-number">2️⃣ ENERGIE A TLAK</h3>
+                    <div class="stage-artists">
+                        <a href="#komety-detail" class="stage-artist">Vepřové komety</a>
+                    </div>
+                    <p class="stage-description">Alternativní groove s punk-funk nábojem. Energie, která drží parket v pohybu.</p>
+                </div>
+
+                <div class="evolution-stage">
+                    <h3 class="stage-number">3️⃣ LIVE VRCHOL</h3>
+                    <div class="stage-artists">
+                        <a href="#tdc-detail" class="stage-artist">Top Dream Company</a>
+                    </div>
+                    <p class="stage-description">Silná rytmika, brass sekce a taneční drive. Funková show ve velkém stylu.</p>
+                </div>
+
+                <div class="evolution-stage">
+                    <h3 class="stage-number">4️⃣ HYBRID</h3>
+                    <div class="stage-artists">
+                        <a href="#skyline-detail" class="stage-artist">Skyline</a>
+                    </div>
+                    <p class="stage-description">Live elektronická exploze. Noc začíná.</p>
+                </div>
+
+                <div class="evolution-stage club-drive-stage">
+                    <h3 class="stage-number">5️⃣ CLUB DRIVE</h3>
+                    <div class="stage-artists">
+                        <a href="#sadler-detail" class="stage-artist">DJ Chris Sadler</a>
+                        <a href="#nika-detail" class="stage-artist">DJ Nika 77</a>
+                        <a href="#hedonix-detail" class="stage-artist">Hedonix DJs</a>
+                    </div>
+                    <p class="stage-description">Klubová část bez kompromisů. Tah až do třetí a možná i déle, záleží na Vás!</p>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 60px;">🎭 CAST</h2>
+
+            <div class="artist-descriptions">
+                    <div class="artist-desc" id="wtf-detail">
+                        <h4 class="artist-desc-name">🎵 What the Funk</h4>
+                        <p>Mladá energie českého funku. Dechy, groove a parket od prvních minut.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/eX92etE9lOI" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/eX92etE9lOI/mqdefault.jpg" alt="What the Funk video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/FOhcVEM706c" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/FOhcVEM706c/mqdefault.jpg" alt="What the Funk video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/Pbm5HfoMXw8" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/Pbm5HfoMXw8/mqdefault.jpg" alt="What the Funk video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="komety-detail">
+                        <h4 class="artist-desc-name">🎸 Vepřové Komety</h4>
+                        <p>Alternativní groove s punk-funk nábojem. Energie, která drží parket v pohybu.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/GIl4McFY4Qw" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/GIl4McFY4Qw/mqdefault.jpg" alt="Vepřové Komety video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/mYFfA6ucpgw" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/mYFfA6ucpgw/mqdefault.jpg" alt="Vepřové Komety video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/dscb-kqYvUU" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/dscb-kqYvUU/mqdefault.jpg" alt="Vepřové Komety video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="tdc-detail">
+                        <h4 class="artist-desc-name">🎷 Top Dream Company</h4>
+                        <p>Silná rytmika, brass sekce a taneční drive. Funková show ve velkém stylu.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/iMw6eni_fTY" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/iMw6eni_fTY/mqdefault.jpg" alt="Top Dream Company video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/8kj6IGg9auo" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/8kj6IGg9auo/mqdefault.jpg" alt="Top Dream Company video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/JnwOH5k0pO4" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/JnwOH5k0pO4/mqdefault.jpg" alt="Top Dream Company video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc featured" id="skyline-detail">
+                        <h4 class="artist-desc-name">🔥 Skyline</h4>
+                        <p>Live elektronická exploze. Noc začíná.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/Q27Uo_rYsqM" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/Q27Uo_rYsqM/mqdefault.jpg" alt="Skyline video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/GCyBaMTIDMo" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/GCyBaMTIDMo/mqdefault.jpg" alt="Skyline video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/L4IAjh3eWlA" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/L4IAjh3eWlA/mqdefault.jpg" alt="Skyline video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="sadler-detail">
+                        <h4 class="artist-desc-name">🎧 DJ Chris Sadler</h4>
+                        <p>Dlouholetá stálice české elektronické scény. Chris Sadler přináší precizní selekci, taneční tah a plynulý přechod do noční klubové energie.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/ZYc2jlgWvJE" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/ZYc2jlgWvJE/mqdefault.jpg" alt="DJ Chris Sadler video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/fE6aztGezdY" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/fE6aztGezdY/mqdefault.jpg" alt="DJ Chris Sadler video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/8-znUbsIiqA" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/8-znUbsIiqA/mqdefault.jpg" alt="DJ Chris Sadler video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="nika-detail">
+                        <h4 class="artist-desc-name">🎶 DJ Nika 77</h4>
+                        <p>Hybrid hypno-disco-tech selekce, která drží parket v napětí a pohybu. Nika 77 míchá taneční drive s lehce hypnotickou atmosférou a vytváří energii, která se postupně zavrtává pod kůži.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/fC7W72v5if0" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/fC7W72v5if0/mqdefault.jpg" alt="DJ Nika 77 video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/rVJ6LdMBoXM" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/rVJ6LdMBoXM/mqdefault.jpg" alt="DJ Nika 77 video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/gFQitMGxNgk" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/gFQitMGxNgk/mqdefault.jpg" alt="DJ Nika 77 video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="hedonix-detail">
+                        <h4 class="artist-desc-name">🌀 Hedonix DJs</h4>
+                        <p>Psychedelický groove a taneční euforie. Ideální závěr noci.</p>
+                        <div class="video-grid">
+                            <a href="https://youtu.be/0i4qV4twhGk" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/0i4qV4twhGk/mqdefault.jpg" alt="Hedonix DJs video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/hjMbWhYXqCo" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/hjMbWhYXqCo/mqdefault.jpg" alt="Hedonix DJs video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                            <a href="https://youtu.be/bKFUEWZyBOU" target="_blank" class="video-thumb">
+                                <img src="https://img.youtube.com/vi/bKFUEWZyBOU/mqdefault.jpg" alt="Hedonix DJs video">
+                                <span class="play-icon">▶</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="artist-desc" id="samples-detail">
+                        <h4 class="artist-desc-name">🎙️ DJ Samples</h4>
+                        <p>Funkyhouse architekt groove a hlas rádia ZUN. DJ bridge mezi live show a klubovou nocí. Udrží parket v pohybu celý večer.</p>
+                        <div class="zun-logo-container">
+                            <a href="https://zunradio.cz" target="_blank" class="zun-logo-link">
+                                <img src="images/zun-logo-white.svg" alt="ZUN Radio" class="zun-logo" style="width: 120px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- Program Section -->
+    <section id="program">
+        <div class="container">
+            <h2 class="section-title">Program</h2>
+            <p class="program-hint">↓ Skroluj pro celý program ↓</p>
+            <div class="timeline-wrapper">
+                <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">17:00</span>
+                    <span class="act"><a href="#hedonix-detail">Hedonix DJs – Warm-up</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">18:00</span>
+                    <span class="act"><a href="#wtf-detail">What the Funk</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">19:10</span>
+                    <span class="act"><a href="#samples-detail">DJ Samples</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">19:40</span>
+                    <span class="act"><a href="#komety-detail">Vepřové Komety</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">20:50</span>
+                    <span class="act"><a href="#samples-detail">DJ Samples</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">21:20</span>
+                    <span class="act"><a href="#tdc-detail">Top Dream Company</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">22:30</span>
+                    <span class="act"><a href="#samples-detail">DJ Samples</a></span>
+                </div>
+                <div class="timeline-item highlight">
+                    <span class="time">23:00</span>
+                    <span class="act"><a href="#skyline-detail">Skyline</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">00:10</span>
+                    <span class="act"><a href="#sadler-detail">DJ Chris Sadler</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">01:30</span>
+                    <span class="act"><a href="#nika-detail">DJ Nika 77</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">02:50</span>
+                    <span class="act"><a href="#hedonix-detail">Hedonix DJs – Closing</a></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">~03:30</span>
+                    <span class="act">Club Closing</span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Festivalu Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">O festivalu</h2>
+            <div class="about-layout">
+                <div class="about-content">
+                    <p class="about-intro">GROOVOLVER přináší do Prahy nový formát tanečního festivalu, který propojuje live groove scénu s klubovou elektronikou do jednoho souvislého rytmu.</p>
+
+                    <p>Večer nezačíná DJ setem ani nekončí koncertem. Začíná organickým funkem, pokračuje brass energií a přirozeně přechází do noční klubové části bez žánrových skoků a bez přerušení tempa. Dramaturgie je postavená jako plynulá evoluce — od živé kapely až po plně rozjetý parket.</p>
+
+                    <p>Hudbu doprovází výrazný světelný design, LED stěna, projekce a laserové efekty, které postupně mění atmosféru prostoru od živé klubové scény až po plně noční taneční environment. GROOVOLVER je koncipován jako show — vizuálně i zvukově.</p>
+
+                    <p>Rok 2026 je prvním ročníkem a zároveň začátkem nové groove tradice v Praze.</p>
+
+                    <p>Název vznikl spojením slov <strong>Groove, Evolve a Revolve</strong>. Symbolizuje rotaci, gradaci a hudební evoluci během jediné noci.</p>
+
+                    <p class="about-outro">Nejde o koncert.<br><strong>Jde o taneční kulturu v pohybu.</strong></p>
+                </div>
+                <div class="about-visual">
+                    <a href="images/groovevolver-POSTER.jpeg" target="_blank" style="background: #000;">
+                        <img src="images/groovevolver-deska-retus.png" alt="GR◎◎VOLVER Poster" class="main-poster">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Vizuály</h2>
+            <div class="gallery-grid">
+                <a href="images/gv-vol.png" target="_blank" class="gallery-item">
+                    <img src="images/gv-vol.png" alt="GR◎◎VOLVER Volume Flyer">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/GV-vinyl-skyline.png" target="_blank" class="gallery-item">
+                    <img src="images/GV-vinyl-skyline.png" alt="Skyline Vinyl Flyer">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/groovevolver-deska-chris_sadler.png" target="_blank" class="gallery-item">
+                    <img src="images/groovevolver-deska-chris_sadler.png" alt="Chris Sadler">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/groovevolver-deska-veprove_komety-nova_fotka.png" target="_blank" class="gallery-item">
+                    <img src="images/groovevolver-deska-veprove_komety-nova_fotka.png" alt="Vepřové Komety">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/groovevolver-deska-nika77.png" target="_blank" class="gallery-item">
+                    <img src="images/groovevolver-deska-nika77.png" alt="DJ Nika 77">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/GV-disco.png" target="_blank" class="gallery-item">
+                    <img src="images/GV-disco.png" alt="Disco Ball">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/groovolver-deska-retus-ctverec-final.PNG" target="_blank" class="gallery-item">
+                    <img src="images/groovolver-deska-retus-ctverec-final.PNG" alt="GR◎◎VOLVER Poster">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/GV-CDJhorizontal-retus.jpg" target="_blank" class="gallery-item">
+                    <img src="images/GV-CDJhorizontal-retus.jpg" alt="CDJ Horizontal">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/bannerGV.jpg" target="_blank" class="gallery-item">
+                    <img src="images/bannerGV.jpg" alt="GROOVOLVER Banner">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/GV-CDJ-vertical.jpg" target="_blank" class="gallery-item">
+                    <img src="images/GV-CDJ-vertical.jpg" alt="CDJ Vertical">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                    </div>
+                </a>
+                <a href="images/groovevolver-POSTER.jpeg" target="_blank" class="gallery-item main-poster-item">
+                    <img src="images/groovevolver-POSTER-thumb.jpeg" alt="GR◎◎VOLVER Poster">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🔍</span>
+                        <span class="main-poster-label">Main poster</span>
+                    </div>
+                </a>
+                <div class="gallery-item video-item" data-video="rotujicivinyl">
+                    <img src="images/rotujicivinyl-poster.jpg" alt="Rotující vinyl">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">▶️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="video-modal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="video-modal-close">×</button>
+            <video id="modal-video" class="modal-video" controls loop>
+                <source src="images/rotujicivinyl-compressed.webm" type="video/webm">
+                <source src="images/rotujicivinyl-compressed.mp4" type="video/mp4">
+                Váš prohlížeč nepodporuje video.
+            </video>
+            <a href="images/rotujicivinyl-compressed.mp4" download="groovolver-vinyl.mp4" class="video-download-btn">⬇️ Stáhnout video</a>
+        </div>
+    </div>
+
+    <!-- Vstupenky Section -->
+    <section id="vstupenky">
+        <div class="container">
+            <h2 class="section-title">KAPACITA OMEZENA</h2>
+            <div class="ticket-grid">
+                <a href="https://www.book-tickets.cz/?page=bookticket&event=168" target="_blank" class="ticket-card active">
+                    <span class="hot-deal-badge">🔥 VÝHODNÁ CENA</span>
+                    <h3 class="ticket-name">Early Support</h3>
+                    <p class="ticket-price">750 Kč</p>
+                    <p class="ticket-note">První vlna. Omezený počet.</p>
+                    <span class="ticket-badge">🎟 Koupit</span>
+                </a>
+                <div class="ticket-card featured inactive">
+                    <h3 class="ticket-name">Standard Festival Pass</h3>
+                    <p class="ticket-price">890 Kč</p>
+                    <p class="ticket-note">standardní vstup</p>
+                    <span class="ticket-badge inactive-badge">Brzy dostupné</span>
+                </div>
+                <div class="ticket-card inactive">
+                    <h3 class="ticket-name">Final Release</h3>
+                    <p class="ticket-price">990 Kč</p>
+                    <p class="ticket-note">poslední vlna</p>
+                    <span class="ticket-badge inactive-badge">Brzy dostupné</span>
+                </div>
+            </div>
+            <div class="ticket-cta">
+                <a href="https://www.book-tickets.cz/?page=bookticket&event=168" target="_blank" class="cta-button primary">🎟 TAM CHCI !</a>
+                <p class="ticket-info">Ticketing partner: Book-Tickets.cz</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Místo Section -->
+    <section id="misto">
+        <div class="container">
+            <h2 class="section-title">Místo konání</h2>
+            <div class="venue-content">
+                <div class="venue-info">
+                    <h3>MeetFactory Praha</h3>
+                    <p class="venue-address">
+                        Ke Sklárně 15<br>
+                        Praha 5 – Smíchov
+                    </p>
+                    <p class="venue-description">
+                        Kulturní centrum v industriálním areálu s kapacitou pro live vystoupení i klubové akce.
+                        Snadná dostupnost MHD (tram 4, 5, 12, 20).
+                    </p>
+                </div>
+                <div class="venue-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2561.0887648881634!2d14.403968!3d50.052778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b94f3c5b7c5d7%3A0x7b5e5e5e5e5e5e5e!2sMeetFactory!5e0!3m2!1scs!2scz!4v1234567890"
+                        width="100%"
+                        height="300"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Často kladené otázky</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 class="faq-question">Můžu přijít jen na část večera?</h3>
+                    <p class="faq-answer">Ano! Vstupenka platí na celý večer 17:00-03:30, ale můžeš přijít a odejít kdykoliv.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Jsou garantovaná místa k sezení?</h3>
+                    <p class="faq-answer">Festival je primárně o tanci a pohybu. K dispozici je chillout zóna se sedačkami pro odpočinek.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Bude prodej vstupenek na místě?</h3>
+                    <p class="faq-answer">Omezený prodej na místě pouze v případě, že zbudou vstupenky z online prodeje. Neriskuj vyprodání - zajisti si místo už teď online.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Je věková hranice?</h3>
+                    <p class="faq-answer">Událost je 18+. Platný doklad totožnosti nutný.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Je možné vrátit vstupenku?</h3>
+                    <p class="faq-answer">Vstupenky nelze vrátit. Je však možné je převést na jinou osobu kontaktováním ticketingového partnera.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Jak se dostanu do MeetFactory?</h3>
+                    <p class="faq-answer">Tramvají 4, 5, 12, 20 zastávka "Lihovar". Pěšky 5 minut. Parkování v okolí omezené.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partneři Section -->
+    <section id="partneri">
+        <div class="container">
+            <h2 class="section-title">Partneři</h2>
+            <div class="partners-grid">
+                <a href="https://www.dsmacku.com" target="_blank" class="partner-logo">
+                    <img src="images/dsmacku-logo.svg" alt="D Smack U">
+                </a>
+                <a href="https://www.book-tickets.cz" target="_blank" class="partner-logo">
+                    <img src="images/book-tickets-logo.png" alt="Book Tickets">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Media Partner Section -->
+    <section id="media-partner">
+        <div class="container">
+            <h2 class="section-title">Official Media Partner</h2>
+            <div class="media-partner-content">
+                <a href="https://zunradio.cz" target="_blank" class="media-partner-logo" style="display: block; width: 120px; margin: 0 auto; text-align: center;">
+                    <img src="images/zun-logo-white.svg" alt="Radio ZUN" style="width: 120px; max-width: 120px; height: auto; display: block; margin: 0 auto;">
+                </a>
+            </div>
+            <a href="https://zunradio.cz" target="_blank" class="zun-cta-link">
+                <span class="zun-cta">👆 Nalaď kliknutím</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Tisková zpráva Section -->
+    <section id="press-release">
+        <div class="container">
+            <h2 class="section-title">Tisková zpráva</h2>
+            <div class="press-release-content">
+                <button class="cta-button press-open" onclick="openPressModal()">📰 Otevřít tiskovou zprávu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Release Modal -->
+    <div id="press-modal" class="press-modal">
+        <div class="press-modal-content">
+            <span class="press-modal-close" onclick="closePressModal()">&times;</span>
+            <div class="press-modal-body">
+                <h3>GR◎◎VOLVER: 11 hodin groove v MeetFactory</h3>
+                <p class="press-link"><a href="https://groovolver.cz" target="_blank">https://groovolver.cz</a></p>
+
+                <p>Praha se 25. dubna 2026 stane dějištěm nové hudební události, která propojí živý funkový groove s elektronickou klubovou energií. GR◎◎VOLVER – Groove Culture Festival přinese do MeetFactory jedenáctihodinový taneční zážitek, kde se hudba přirozeně vyvíjí od živé kapelové energie až po noční DJ flow.</p>
+
+                <p>Název festivalu vznikl spojením slov Groove a Evolve. Symbolizuje pohyb, rotaci a postupnou gradaci večera – podobně jako se otáčí vinyl nebo se rozvíjí hudební energie na parketu. Dramaturgie je postavená na plynulém přechodu mezi live koncertní částí a elektronickou klubovou nocí bez ostrých žánrových zlomů.</p>
+
+                <h4>Line-up večera</h4>
+                <p>Na pódiu MeetFactory se představí:</p>
+                <ul>
+                    <li>What the Funk</li>
+                    <li>Vepřové Komety</li>
+                    <li>Top Dream Company</li>
+                    <li>Skyline</li>
+                    <li>DJ Chris Sadler</li>
+                    <li>DJ Nika 77</li>
+                    <li>DJ Samples (Rádio ZUN)</li>
+                    <li>Hedonix DJs</li>
+                </ul>
+
+                <p>Festival nabídne kombinaci mladé funkové energie, žesťových sekcí, tanečního groove, elektronického pulzu i psychedelického klubového závěru. Důraz je kladen na atmosféru, tanec a komunitní zážitek.</p>
+
+                <h4>Koncept: Live groove → Electronic flow</h4>
+                <p>GR◎◎VOLVER není jen koncertní večer ani čistě klubová noc. Je to dramaturgicky vystavěný hudební oblouk, který začíná živým funkem a brass sekcemi a postupně přechází do tanečního elektronického rytmu.</p>
+
+                <p>Cílem je vytvořit prostředí, kde se potkávají milovníci funku, disco, groove i klubové elektroniky – publikum, které chce tančit a sdílet energii hudby napříč styly.</p>
+
+                <h4>Místo konání</h4>
+                <p>Festival se uskuteční v industriálním prostoru MeetFactory Praha, který svou atmosférou přirozeně podporuje spojení živé hudby, světelného designu a klubové energie.</p>
+
+                <h4>Základní informace</h4>
+                <p><strong>GR◎◎VOLVER – Groove Culture Festival</strong><br>
+                25. dubna 2026<br>
+                17:00–03:00<br>
+                MeetFactory Praha</p>
+
+                <p>Vstupenky jsou dostupné v předprodeji na webu festivalu <a href="https://groovolver.cz" target="_blank">www.groovolver.cz</a> a <a href="https://www.book-tickets.cz" target="_blank">www.book-tickets.cz</a></p>
+
+                <h4>Citace pořadatele</h4>
+                <blockquote>„GR◎◎VOLVER je večer, kde groove není jen hudební styl, ale princip. Energie se postupně vyvíjí, publikum se stává součástí rytmu a hranice mezi koncertem a klubem mizí. Chceme vytvořit taneční zážitek, který má atmosféru i charakter."</blockquote>
+            </div>
+            <div class="press-modal-footer">
+                <a href="files/TISKOVA-ZPRAVA-GROOVOLVER.docx" download class="press-download-btn">⬇ Stáhnout DOCX</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kontakt Section -->
+    <section id="kontakt">
+        <div class="container">
+            <h2 class="section-title">Kontakt</h2>
+            <div class="contact-content">
+                <div class="contact-header">
+                    <h3>GR◎◎VOLVER – Groove Culture Festival</h3>
+                    <p class="powered-by">powered by FunkoniX</p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">Creative direction & kurátor line-upu</span>
+                    <p class="contact-person">Ondřej <a href="mailto:prenatal@hedonix.cz">prenatal@hedonix.cz</a></p>
+                    <a href="tel:+420777210325">777 210 325</a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">Produkce & booking</span>
+                    <p class="contact-person">Lucie <a href="mailto:lucie@hedonix.cz">lucie@hedonix.cz</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">Marketing & technické partnerství</span>
+                    <p class="contact-person">Michal <a href="mailto:psyrix@hedonix.cz">psyrix@hedonix.cz</a></p>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61580993426211" target="_blank" class="social-link">Facebook</a>
+                    <a href="https://www.facebook.com/events/25918789071111933" target="_blank" class="social-link">FB Událost</a>
+                    <span class="social-link disabled">Instagram (soon)</span>
+                    <span class="social-link disabled">YouTube (soon)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Lightbox -->
+    <div id="image-lightbox" class="image-lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-controls">
+            <a id="lightbox-download" class="lightbox-btn" download>⬇ Download</a>
+        </div>
+    </div>
+
+    <!-- Video Lightbox -->
+    <div id="video-lightbox" class="video-lightbox">
+        <span class="video-lightbox-close">&times;</span>
+        <div class="video-lightbox-content">
+            <div class="video-container">
+                <iframe id="video-frame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="video-controls">
+                <a id="video-youtube-link" href="" target="_blank" class="video-btn">Otevřít na YouTube →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><a href="stats.php" class="copyright-link">&copy; 2026 GR◎◎VOLVER</a> | Funkonix</p>
+            <div class="footer-info">
+                <div class="version-info">
+                    <span class="version-label">Verze:</span>
+                    <span class="version-number">3.0.0</span>
+                    <span class="build-label">Build:</span>
+                    <span class="build-number">2026-03-15-announcements</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Player -->
+    <audio id="audio-player" preload="auto" autoplay></audio>
+
+    <script src="menu.js"></script>
+    <script src="script.js"></script>
+    <script src="tracking.js"></script>
+    <script src="audio-player.js"></script>
+</body>
+</html>
